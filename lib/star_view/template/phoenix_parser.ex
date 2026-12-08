@@ -1,7 +1,7 @@
 defmodule StarView.Template.PhoenixParser do
   @moduledoc false
 
-  @tested_version "1.2.12"
+  @tested_versions ["1.2.12", "1.2.15"]
   @parser Phoenix.LiveView.TagEngine.Parser
   @engine Phoenix.LiveView.TagEngine
 
@@ -32,11 +32,11 @@ defmodule StarView.Template.PhoenixParser do
     end
   end
 
-  defp check_version!(@tested_version), do: :ok
+  defp check_version!(version) when version in @tested_versions, do: :ok
 
   defp check_version!(version) do
     raise ArgumentError,
-          "the experimental ~STAR parser adapter requires Phoenix LiveView #{@tested_version}, got #{version}; other StarView APIs are unaffected"
+          "the experimental ~STAR parser adapter supports Phoenix LiveView #{Enum.join(@tested_versions, " or ")}, got #{version}; other StarView APIs are unaffected"
   end
 
   defp options(caller, meta) do
